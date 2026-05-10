@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoiceWave - Smart Voice Assistant Presentation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      background: #000;
+    }
+
+    /* ========== PRESENTATION STYLES ========== */
+    .presentation {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 60px;
+      text-align: center;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide 1 - Title */
+    .slide-1 {
+      background: linear-gradient(135deg, #667eea 0%, #f093fb 50%, #00f2fe 100%);
+      color: white;
+    }
+
+    .slide-1 .mic-icon {
+      font-size: 120px;
+      margin-bottom: 30px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .slide-1 h1 {
+      font-size: 80px;
+      font-weight: 900;
+      margin-bottom: 20px;
+      text-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    .slide-1 h2 {
+      font-size: 36px;
+      font-weight: 400;
+      margin-bottom: 40px;
+      opacity: 0.95;
+    }
+
+    .slide-1 .tagline {
+      font-size: 48px;
+      font-weight: 700;
+      margin: 40px 0;
+      padding: 20px 40px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50px;
+      backdrop-filter: blur(10px);
+    }
+
+    .slide-1 .author {
+      font-size: 24px;
+      margin-top: 40px;
+      opacity: 0.9;
+    }
+
+    /* Slide 2 - Problem */
+    .slide-2 {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+      color: white;
+    }
+
+    .slide-2 h1 {
+      font-size: 64px;
+      margin-bottom: 60px;
+      font-weight: 900;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      max-width: 1200px;
+    }
+
+    .problem-item {
+      background: rgba(255,255,255,0.15);
+      padding: 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,255,255,0.2);
+      transition: transform 0.3s;
+    }
+
+    .problem-item:hover {
+      transform: translateY(-10px);
+    }
+
+    .problem-item .icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+
+    .problem-item h3 {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .problem-item p {
+      font-size: 20px;
+      opacity: 0.9;
+    }
+
+    /* Slide 3 - Solution */
+    .slide-3 {
+      background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+      color: white;
+    }
+
+    .slide-3 h1 {
+      font-size: 64px;
+      margin-bottom: 60px;
+      font-weight: 900;
+    }
+
+    .commands-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      max-width: 1000px;
+      margin-bottom: 50px;
+    }
+
+    .command-card {
+      background: rgba(255,255,255,0.2);
+      padding: 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,255,255,0.3);
+      font-size: 28px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.3s;
+    }
+
+    .command-card:hover {
+      background: rgba(255,255,255,0.3);
+      transform: scale(1.05);
+    }
+
+    .command-card .emoji {
+      font-size: 48px;
+    }
+
+    .slide-3 .footer-text {
+      font-size: 40px;
+      font-weight: 700;
+      margin-top: 40px;
+    }
+
+    /* Slide 4 - Features */
+    .slide-4 {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .slide-4 h1 {
+      font-size: 64px;
+      margin-bottom: 80px;
+      font-weight: 900;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 50px;
+      max-width: 1200px;
+    }
+
+    .feature-box {
+      background: rgba(255,255,255,0.15);
+      padding: 50px;
+      border-radius: 25px;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,255,255,0.2);
+      transition: transform 0.3s;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-15px);
+      background: rgba(255,255,255,0.25);
+    }
+
+    .feature-box .icon {
+      font-size: 80px;
+      margin-bottom: 25px;
+    }
+
+    .feature-box h3 {
+      font-size: 36px;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    .feature-box p {
+      font-size: 22px;
+      opacity: 0.95;
+    }
+
+    /* Slide 5 - Live Demo */
+    .slide-5 {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      color: white;
+    }
+
+    .slide-5 h1 {
+      font-size: 64px;
+      margin-bottom: 50px;
+      font-weight: 900;
+    }
+
+    .demo-container {
+      background: rgba(255,255,255,0.1);
+      padding: 60px;
+      border-radius: 30px;
+      backdrop-filter: blur(10px);
+      border: 3px solid rgba(255,255,255,0.2);
+      max-width: 900px;
+    }
+
+    .demo-box {
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 30px;
+    }
+
+    .demo-btn {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 20px 50px;
+      font-size: 24px;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .demo-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    .demo-status {
+      margin-top: 20px;
+      font-size: 20px;
+      padding: 15px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      min-height: 60px;
+    }
+
+    .demo-commands {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .demo-cmd-btn {
+      background: rgba(255,255,255,0.1);
+      border: 2px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 15px;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+
+    .demo-cmd-btn:hover {
+      background: rgba(255,255,255,0.2);
+      transform: scale(1.05);
+    }
+
+    /* Slide 6 - Future */
+    .slide-6 {
+      background: linear-gradient(135deg, #667eea 0%, #f093fb 30%, #ff8e53 60%, #00f2fe 100%);
+      color: white;
+    }
+
+    .slide-6 h1 {
+      font-size: 64px;
+      margin-bottom: 50px;
+      font-weight: 900;
+    }
+
+    .future-items {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 60px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .future-item {
+      background: rgba(255,255,255,0.2);
+      padding: 30px 50px;
+      border-radius: 20px;
+      font-size: 28px;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .divider {
+      width: 300px;
+      height: 3px;
+      background: rgba(255,255,255,0.5);
+      margin: 50px auto;
+    }
+
+    .slide-6 h2 {
+      font-size: 72px;
+      margin-bottom: 40px;
+      font-weight: 900;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    .contact-info a {
+      color: white;
+      text-decoration: none;
+      background: rgba(255,255,255,0.15);
+      padding: 15px 30px;
+      border-radius: 15px;
+      transition: all 0.3s;
+    }
+
+    .contact-info a:hover {
+      background: rgba(255,255,255,0.3);
+      transform: scale(1.05);
+    }
+
+    /* Navigation */
+    .nav-controls {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 20px;
+      z-index: 1000;
+    }
+
+    .nav-btn {
+      background: rgba(255,255,255,0.9);
+      border: none;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    .nav-btn:hover {
+      background: white;
+      transform: scale(1.1);
+    }
+
+    .slide-counter {
+      background: rgba(255,255,255,0.9);
+      padding: 15px 30px;
+      border-radius: 30px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #333;
+    }
+
+    /* Voice Assistant Demo Styles */
+    .voice-orb-demo {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50px;
+      margin: 20px auto;
+      box-shadow: 0 10px 40px rgba(102, 126, 234, 0.5);
+      animation: orbPulse 2s infinite;
+    }
+
+    .voice-orb-demo.listening {
+      background: linear-gradient(135deg, #43e97b, #38f9d7);
+      animation: orbGlowGreen 1s infinite;
+    }
+
+    @keyframes orbPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    @keyframes orbGlowGreen {
+      0%, 100% { box-shadow: 0 10px 40px rgba(67, 233, 123, 0.8); }
+      50% { box-shadow: 0 10px 60px rgba(67, 233, 123, 1); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .slide { padding: 30px; }
+      .slide-1 h1 { font-size: 48px; }
+      .slide-1 h2 { font-size: 24px; }
+      .slide-1 .tagline { font-size: 28px; }
+      .problem-grid, .commands-grid, .features-grid, .demo-commands {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      h1 { font-size: 40px !important; }
+      .feature-box, .problem-item { padding: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="presentation">
+
+  <!-- Slide 1: Title -->
+  <div class="slide slide-1 active">
+    <div class="mic-icon">🎙️</div>
+    <h1>VoiceWave</h1>
+    <h2>Smart Voice Assistant for Browser</h2>
+    <div class="tagline">🎤 "Speak. Don't Click."</div>
+    <div class="author">
+      <p>Made by: <strong>Prince</strong></p>
+      <p>Hackathon 2025</p>
+    </div>
+  </div>
+
+  <!-- Slide 2: Problem -->
+  <div class="slide slide-2">
+    <h1>😤 The Problem</h1>
+    <div class="problem-grid">
+      <div class="problem-item">
+        <div class="icon">⏰</div>
+        <h3>Time Wasted</h3>
+        <p>Repetitive clicking & typing takes valuable time</p>
+      </div>
+      <div class="problem-item">
+        <div class="icon">♿</div>
+        <h3>Accessibility</h3>
+        <p>Hard for people with disabilities</p>
+      </div>
+      <div class="problem-item">
+        <div class="icon">🤹</div>
+        <h3>Multitasking</h3>
+        <p>Difficult to code & browse simultaneously</p>
+      </div>
+      <div class="problem-item">
+        <div class="icon">🔍</div>
+        <h3>No Solution</h3>
+        <p>No simple lightweight voice tool exists</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3: Solution -->
+  <div class="slide slide-3">
+    <h1>✨ Meet VoiceWave!</h1>
+    <div class="commands-grid">
+      <div class="command-card">
+        <span>🗣️ "Scroll down"</span>
+        <span class="emoji">⬇️</span>
+      </div>
+      <div class="command-card">
+        <span>🗣️ "New tab"</span>
+        <span class="emoji">➕</span>
+      </div>
+      <div class="command-card">
+        <span>🗣️ "Search cats"</span>
+        <span class="emoji">🔍</span>
+      </div>
+      <div class="command-card">
+        <span>🗣️ "Read page"</span>
+        <span class="emoji">📖</span>
+      </div>
+    </div>
+    <div class="footer-text">Hands-free browsing made easy! 🚀</div>
+  </div>
+
+  <!-- Slide 4: Features -->
+  <div class="slide slide-4">
+    <h1>🌟 Why VoiceWave?</h1>
+    <div class="features-grid">
+      <div class="feature-box">
+        <div class="icon">⚡</div>
+        <h3>Real-time</h3>
+        <p>Instant response & continuous listening</p>
+      </div>
+      <div class="feature-box">
+        <div class="icon">🪶</div>
+        <h3>Lightweight</h3>
+        <p>No slowdown, minimal resources</p>
+      </div>
+      <div class="feature-box">
+        <div class="icon">🌐</div>
+        <h3>Works Everywhere</h3>
+        <p>Any website, no restrictions</p>
+      </div>
+      <div class="feature-box">
+        <div class="icon">🤖</div>
+        <h3>AI-Powered</h3>
+        <p>Smart commands (Coming Soon)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 5: Live Demo -->
+  <div class="slide slide-5">
+    <h1>🎬 Live Demo</h1>
+    <div class="demo-container">
+      <div class="demo-box">
+        <div class="voice-orb-demo" id="demoOrb">🎤</div>
+        <button class="demo-btn" id="startDemoBtn" onclick="startDemo()">
+          🎤 Click to Start Demo
+        </button>
+        <div class="demo-status" id="demoStatus">
+          Click the button to test voice commands!
+        </div>
+      </div>
+      
+      <div class="demo-commands">
+        <button class="demo-cmd-btn" onclick="testCommand('scroll')">
+          Test: Scroll Down ⬇️
+        </button>
+        <button class="demo-cmd-btn" onclick="testCommand('time')">
+          Test: What Time? ⏰
+        </button>
+        <button class="demo-cmd-btn" onclick="testCommand('hello')">
+          Test: Say Hello 👋
+        </button>
+        <button class="demo-cmd-btn" onclick="testCommand('joke')">
+          Test: Tell Joke 😄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 6: Future & Thank You -->
+  <div class="slide slide-6">
+    <h1>🚀 What's Next?</h1>
+    <div class="future-items">
+      <div class="future-item">🤖 ChatGPT Integration</div>
+      <div class="future-item">📱 Mobile Version</div>
+      <div class="future-item">🌍 Multi-language</div>
+    </div>
+    
+    <div class="divider"></div>
+    
+    <h2>Thank You! 🙏</h2>
+    <div class="contact-info">
+      <a href="mailto:prince@voicewave.com">📧 prince@voicewave.com</a>
+      <a href="#">💻 github.com/voicewave</a>
+      <a href="#">🌐 voicewave.tech</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- Navigation Controls -->
+<div class="nav-controls">
+  <button class="nav-btn" onclick="prevSlide()">◀</button>
+  <div class="slide-counter">
+    <span id="currentSlide">1</span> / 6
+  </div>
+  <button class="nav-btn" onclick="nextSlide()">▶</button>
+</div>
+
+<script>
+  // ========== PRESENTATION NAVIGATION ==========
+  let currentSlide = 1;
+  const totalSlides = 6;
+
+  function showSlide(n) {
+    const slides = document.querySelectorAll('.slide');
+    
+    if (n > totalSlides) currentSlide = 1;
+    if (n < 1) currentSlide = totalSlides;
+    
+    slides.forEach(slide => slide.classList.remove('active'));
+    slides[currentSlide - 1].classList.add('active');
+    
+    document.getElementById('currentSlide').textContent = currentSlide;
+  }
+
+  function nextSlide() {
+    currentSlide++;
+    showSlide(currentSlide);
+  }
+
+  function prevSlide() {
+    currentSlide--;
+    showSlide(currentSlide);
+  }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+      e.preventDefault();
+      nextSlide();
+    }
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      prevSlide();
+    }
+  });
+
+  // Touch swipe for mobile
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  document.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].screenX;
+  });
+
+  document.addEventListener('touchend', e => {
+    touchEndX = e.changedTouches[0].screenX;
+    if (touchStartX - touchEndX > 50) nextSlide();
+    if (touchEndX - touchStartX > 50) prevSlide();
+  });
+
+  // ========== VOICE ASSISTANT DEMO ==========
+  let recognition = null;
+  let isListening = false;
+
+  function startDemo() {
+    const btn = document.getElementById('startDemoBtn');
+    const status = document.getElementById('demoStatus');
+    const orb = document.getElementById('demoOrb');
+
+    if (!('webkitSpeechRecognition' in window)) {
+      status.textContent = '❌ Speech recognition not supported in this browser. Use Chrome!';
+      status.style.color = '#ff6b6b';
+      return;
+    }
+
+    if (isListening) {
+      // Stop listening
+      if (recognition) {
+        recognition.stop();
+      }
+      isListening = false;
+      btn.textContent = '🎤 Click to Start Demo';
+      status.textContent = 'Stopped. Click to restart!';
+      orb.classList.remove('listening');
+      return;
+    }
+
+    // Request microphone
+    navigator.mediaDevices.getUserMedia({ audio: true })
+      .then(stream => {
+        stream.getTracks().forEach(track => track.stop());
+        
+        // Create recognition
+        recognition = new webkitSpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = 'en-US';
+
+        recognition.onstart = () => {
+          isListening = true;
+          btn.textContent = '⏹️ Stop Listening';
+          status.textContent = '🎤 Listening... Try saying "scroll down" or "what time is it"';
+          status.style.color = '#43e97b';
+          orb.classList.add('listening');
+        };
+
+        recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript.toLowerCase();
+          status.textContent = `You said: "${transcript}"`;
+          handleDemoCommand(transcript);
+        };
+
+        recognition.onerror = (event) => {
+          status.textContent = '❌ Error: ' + event.error;
+          status.style.color = '#ff6b6b';
+          isListening = false;
+          btn.textContent = '🎤 Click to Start Demo';
+          orb.classList.remove('listening');
+        };
+
+        recognition.onend = () => {
+          isListening = false;
+          btn.textContent = '🎤 Click to Start Demo';
+          orb.classList.remove('listening');
+          
+          setTimeout(() => {
+            if (status.textContent.includes('You said:')) {
+              status.textContent += ' - Click to try again!';
+            }
+          }, 2000);
+        };
+
+        recognition.start();
+      })
+      .catch(error => {
+        status.textContent = '❌ Microphone access denied! Please allow microphone.';
+        status.style.color = '#ff6b6b';
+      });
+  }
+
+  function handleDemoCommand(command) {
+    const status = document.getElementById('demoStatus');
+
+    if (command.includes('scroll down') || command.includes('page down')) {
+      window.scrollBy({ top: 500, behavior: 'smooth' });
+      speak('Scrolling down');
+      status.textContent = '✅ Scrolling down!';
+      status.style.color = '#43e97b';
+    }
+    else if (command.includes('scroll up') || command.includes('page up')) {
+      window.scrollBy({ top: -500, behavior: 'smooth' });
+      speak('Scrolling up');
+      status.textContent = '✅ Scrolling up!';
+      status.style.color = '#43e97b';
+    }
+    else if (command.includes('what time') || command.includes('time')) {
+      const time = new Date().toLocaleTimeString();
+      speak(`The time is ${time}`);
+      status.textContent = `✅ The time is ${time}`;
+      status.style.color = '#43e97b';
+    }
+    else if (command.includes('hello') || command.includes('hi')) {
+      speak('Hello! Nice to meet you!');
+      status.textContent = '✅ Hello! Nice to meet you!';
+      status.style.color = '#43e97b';
+    }
+    else if (command.includes('joke')) {
+      const joke = 'Why did the developer go broke? Because he used up all his cache!';
+      speak(joke);
+      status.textContent = '😄 ' + joke;
+      status.style.color = '#43e97b';
+    }
+    else {
+      status.textContent = `❓ I heard "${command}" but don't know that command yet!`;
+      status.style.color = '#ffa726';
+      speak("I don't understand that command yet");
+    }
+  }
+
+  function testCommand(type) {
+    const commands = {
+      scroll: 'scroll down',
+      time: 'what time is it',
+      hello: 'hello',
+      joke: 'tell me a joke'
+    };
+
+    handleDemoCommand(commands[type]);
+  }
+
+  function speak(text) {
+    if (window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+    }
+    
+    setTimeout(() => {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 1.0;
+      utterance.pitch = 1.0;
+      utterance.volume = 1.0;
+      window.speechSynthesis.speak(utterance);
+    }, 100);
+  }
+
+  console.log('✅ VoiceWave Presentation Ready!');
+  console.log('🎤 Use arrow keys or click buttons to navigate');
+  console.log('🎬 Go to Slide 5 for live demo');
+</script>
+
+</body>
+</html>

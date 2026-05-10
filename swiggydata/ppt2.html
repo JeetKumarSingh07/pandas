@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceWave: Hands-Free Browser Control</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+        
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #000000 100%);
+        }
+        
+        .red-gradient {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+        }
+        
+        .green-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        
+        .purple-gradient {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+        }
+        
+        .cyan-gradient {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+        }
+        
+        .indigo-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        
+        .slide-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+        
+        .command-box {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-button {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Slide 1: Title Slide -->
+    <div class="slide active gradient-bg" id="slide1">
+        <div class="text-center max-w-4xl">
+            <i class="fas fa-microphone text-8xl text-white animate__animated animate__pulse animate__infinite mb-8"></i>
+            <h1 class="text-7xl font-black mb-4 animate__animated animate__fadeInUp">VoiceWave</h1>
+            <h2 class="text-3xl font-semibold mb-8 animate__animated animate__fadeInUp animate__delay-1s">Hands-Free Browser Control</h2>
+            <p class="text-2xl mb-4 animate__animated animate__fadeInUp animate__delay-2s">Revolutionizing Productivity with Voice Commands</p>
+            <div class="mt-12 animate__animated animate__fadeInUp animate__delay-3s">
+                <p class="text-lg mb-2">Prince | Hackathon 2025</p>
+                <p class="text-sm opacity-75">Empowering Accessibility and Efficiency</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: The Problem -->
+    <div class="slide red-gradient" id="slide2">
+        <div class="max-w-6xl w-full flex gap-8">
+            <div class="flex-1 flex items-center justify-center">
+                <img src="https://picsum.photos/seed/frustrated-person/400/300.jpg" alt="Frustrated person" class="rounded-lg shadow-2xl">
+            </div>
+            <div class="flex-1">
+                <h2 class="text-4xl font-bold mb-6">The Challenge: Manual Browsing is Holding Us Back</h2>
+                <div class="space-y-4">
+                    <div class="bg-red-900 bg-opacity-50 p-4 rounded-lg border border-red-600 command-box">
+                        <i class="fas fa-exclamation-triangle text-red-400 mr-2"></i>
+                        <span class="text-xl font-semibold">Productivity Drain</span>
+                        <p class="mt-2">Repetitive tasks waste time—up to 30% efficiency loss.</p>
+                    </div>
+                    <div class="bg-red-900 bg-opacity-50 p-4 rounded-lg border border-red-600 command-box">
+                        <i class="fas fa-exclamation-triangle text-red-400 mr-2"></i>
+                        <span class="text-xl font-semibold">Accessibility Barrier</span>
+                        <p class="mt-2">Excludes millions with disabilities.</p>
+                    </div>
+                    <div class="bg-red-900 bg-opacity-50 p-4 rounded-lg border border-red-600 command-box">
+                        <i class="fas fa-exclamation-triangle text-red-400 mr-2"></i>
+                        <span class="text-xl font-semibold">Context Switching</span>
+                        <p class="mt-2">Pros need hands-free focus.</p>
+                    </div>
+                    <div class="bg-red-900 bg-opacity-50 p-4 rounded-lg border border-red-600 command-box">
+                        <i class="fas fa-exclamation-triangle text-red-400 mr-2"></i>
+                        <span class="text-xl font-semibold">Market Gap</span>
+                        <p class="mt-2">No robust voice extension exists.</p>
+                    </div>
+                </div>
+                <p class="text-2xl mt-6 italic">"Why click when you can speak?"</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: The Solution -->
+    <div class="slide" id="slide3" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+        <div class="max-w-6xl w-full">
+            <h2 class="text-4xl font-bold mb-8 text-center">VoiceWave: Speak to Control Your Browser</h2>
+            <div class="flex flex-col lg:flex-row items-center gap-8">
+                <div class="flex-1">
+                    <div class="bg-green-900 bg-opacity-20 p-8 rounded-2xl border border-green-600">
+                        <h3 class="text-2xl font-bold mb-4 text-green-400">What It Is</h3>
+                        <p class="text-lg mb-6">Browser extension using Web Speech API.</p>
+                        
+                        <h3 class="text-2xl font-bold mb-4 text-green-400">How It Works</h3>
+                        <div class="space-y-3">
+                            <div class="command-box">
+                                <i class="fas fa-microphone text-green-400 mr-2"></i>
+                                <span class="font-semibold">"Scroll down"</span>
+                                <i class="fas fa-arrow-right text-green-400 mx-2"></i>
+                                <i class="fas fa-arrow-down text-green-400"></i>
+                                <p class="text-sm mt-1">Scrolls page</p>
+                            </div>
+                            <div class="command-box">
+                                <i class="fas fa-microphone text-green-400 mr-2"></i>
+                                <span class="font-semibold">"New tab"</span>
+                                <i class="fas fa-arrow-right text-green-400 mx-2"></i>
+                                <i class="fas fa-plus-circle text-green-400"></i>
+                                <p class="text-sm mt-1">Opens tab</p>
+                            </div>
+                            <div class="command-box">
+                                <i class="fas fa-microphone text-green-400 mr-2"></i>
+                                <span class="font-semibold">"Search for [query]"</span>
+                                <i class="fas fa-arrow-right text-green-400 mx-2"></i>
+                                <i class="fas fa-search text-green-400"></i>
+                                <p class="text-sm mt-1">Searches</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1">
+                    <div class="bg-indigo-900 bg-opacity-20 p-8 rounded-2xl border border-indigo-600">
+                        <h3 class="text-2xl font-bold mb-4 text-indigo-400">Current Capabilities</h3>
+                        <ul class="space-y-3">
+                            <li><i class="fas fa-check-circle text-green-400 mr-2"></i>Lightweight</li>
+                            <li><i class="fas fa-check-circle text-green-400 mr-2"></i>Instant actions</li>
+                            <li><i class="fas fa-check-circle text-green-400 mr-2"></i>No performance impact</li>
+                        </ul>
+                        
+                        <h3 class="text-2xl font-bold mb-4 mt-6 text-indigo-400">Tech Stack</h3>
+                        <ul class="space-y-2">
+                            <li><i class="fab fa-js text-yellow-400 mr-2"></i>JavaScript</li>
+                            <li><i class="fas fa-bolt text-yellow-400 mr-2"></i>Event-driven</li>
+                            <li><i class="fas fa-shield-alt text-yellow-400 mr-2"></i>Privacy-focused</li>
+                        </ul>
+                    </div>
+                    <p class="text-xl mt-6 text-center italic">"From clicks to commands—effortless browsing."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Key Features & Benefits -->
+    <div class="slide" id="slide4" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+        <div class="max-w-6xl w-full">
+            <h2 class="text-4xl font-bold mb-8 text-center">Why VoiceWave Matters: Features & Benefits</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-green-900 bg-opacity-20 p-8 rounded-2xl border border-green-600 feature-card">
+                    <h3 class="text-2xl font-bold mb-6 text-green-400">Features</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 text-xl mr-3 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">Real-Time Recognition</h4>
+                                <p class="text-sm opacity-75">Minimal latency</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 text-xl mr-3 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">Lightweight</h4>
+                                <p class="text-sm opacity-75">Zero performance impact</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 text-xl mr-3 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">Universal</h4>
+                                <p class="text-sm opacity-75">Works on all sites</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 text-xl mr-3 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">Customizable</h4>
+                                <p class="text-sm opacity-75">Ready for updates</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-purple-900 bg-opacity-20 p-8 rounded-2xl border border-purple-600 feature-card">
+                    <h3 class="text-2xl font-bold mb-6 text-purple-400">Benefits</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-chart-line text-purple-400 text-xl mr-3 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">Productivity Boost</h4>
+                                <p class="text-sm opacity-75">Saves time for users</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-universal-access text-purple-400 text-xl mr-3 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">Accessibility Revolution</h4>
+                                <p class="text-sm opacity-75">Empowers disabled users</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-hand-paper text-purple-400 text-xl mr-3 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">Ease of Use</h4>
+                                <p class="text-sm opacity-75">Simple setup</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-rocket text-purple-400 text-xl mr-3 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">Future-Proof</h4>
+                                <p class="text-sm opacity-75">AI-ready</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 flex justify-center">
+                <div class="bg-cyan-900 bg-opacity-30 p-6 rounded-xl">
+                    <div class="flex items-center justify-center gap-4">
+                        <i class="fas fa-chart-bar text-4xl text-cyan-400"></i>
+                        <div>
+                            <p class="text-3xl font-bold">30%+ gain</p>
+                            <p class="text-sm opacity-75">Productivity increase</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Market Opportunity & Roadmap -->
+    <div class="slide" id="slide5" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);">
+        <div class="max-w-6xl w-full">
+            <h2 class="text-4xl font-bold mb-8 text-center">The Big Picture: Market Potential & Future Growth</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-purple-900 bg-opacity-30 p-6 rounded-xl">
+                    <h3 class="text-2xl font-bold mb-4 text-purple-400">Market Opportunity</h3>
+                    <div class="mb-6">
+                        <canvas id="marketChart" width="300" height="300"></canvas>
+                    </div>
+                    <p class="text-center text-lg">
+                        <i class="fas fa-chart-line text-purple-400 mr-2"></i>
+                        Voice tech at <span class="font-bold">$XX billion</span> by 2025
+                    </p>
+                    <p class="text-center text-lg mt-2">
+                        <i class="fas fa-bullseye text-purple-400 mr-2"></i>
+                        Targets productivity <span class="font-bold">$Z billion</span>
+                    </p>
+                </div>
+                <div class="bg-purple-900 bg-opacity-30 p-6 rounded-xl">
+                    <h3 class="text-2xl font-bold mb-4 text-purple-400">Roadmap</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="bg-purple-600 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                                <span class="font-bold">1</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Phase 1</h4>
+                                <p class="text-sm opacity-75">Core actions</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-purple-600 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                                <span class="font-bold">2</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Phase 2</h4>
+                                <p class="text-sm opacity-75">AI integration & mobile</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-purple-600 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                                <span class="font-bold">3</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Phase 3</h4>
+                                <p class="text-sm opacity-75">Enterprise automation</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-purple-800 bg-opacity-50 rounded-lg">
+                        <h4 class="font-semibold mb-2">Competitive Edge</h4>
+                        <p class="text-sm">Privacy-focused, extensible</p>
+                    </div>
+                </div>
+            </div>
+            <p class="text-2xl mt-8 text-center italic">"VoiceWave isn't just an extension—it's the future."</p>
+        </div>
+    </div>
+
+    <!-- Slide 6: Conclusion & Call to Action -->
+    <div class="slide" id="slide6" style="background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%);">
+        <div class="max-w-4xl w-full text-center">
+            <h2 class="text-4xl font-bold mb-8">Invest in the Voice Revolution—Select VoiceWave</h2>
+            <div class="mb-8">
+                <img src="https://picsum.photos/seed/futuristic-tech/600/300.jpg" alt="Futuristic technology" class="rounded-xl shadow-2xl mx-auto">
+            </div>
+            <div class="space-y-4 mb-8">
+                <div class="bg-white bg-opacity-10 p-4 rounded-lg inline-block">
+                    <p class="text-xl">Transforms browsing with innovation</p>
+                </div>
+                <div class="bg-white bg-opacity-10 p-4 rounded-lg inline-block">
+                    <p class="text-xl">Boosts productivity and inclusivity</p>
+                </div>
+            </div>
+            <button class="cta-button bg-gradient-to-r from-purple-500 to-pink-500 text-white text-2xl font-bold py-4 px-8 rounded-full shadow-lg">
+                <i class="fas fa-rocket mr-2"></i>
+                Select for Finals - Let's Build It!
+            </button>
+            <p class="text-lg mt-6">Next Steps: Seeking feedback</p>
+            <p class="text-2xl mt-4 italic">"Speak. Browse. Conquer."</p>
+        </div>
+    </div>
+
+    <!-- Slide 7: Q&A & Contact -->
+    <div class="slide" id="slide7" style="background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 100%);">
+        <div class="max-w-4xl w-full">
+            <h2 class="text-4xl font-bold mb-8 text-center">Questions? Let's Discuss VoiceWave</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-indigo-900 bg-opacity-30 p-8 rounded-xl">
+                    <h3 class="text-2xl font-bold mb-4 text-indigo-400">Q&A</h3>
+                    <p class="text-lg mb-4">Open to questions on tech or market</p>
+                    <div class="bg-indigo-800 bg-opacity-50 p-4 rounded-lg">
+                        <i class="fas fa-comments text-4xl text-indigo-400 mb-4"></i>
+                        <p class="text-center italic">"Innovation starts with a conversation."</p>
+                    </div>
+                </div>
+                <div class="bg-indigo-900 bg-opacity-30 p-8 rounded-xl">
+                    <h3 class="text-2xl font-bold mb-4 text-indigo-400">Contact</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-user text-2xl text-indigo-400 mr-4"></i>
+                            <div>
+                                <p class="font-semibold">Name</p>
+                                <p>Prince</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-2xl text-indigo-400 mr-4"></i>
+                            <div>
+                                <p class="font-semibold">Email</p>
+                                <p>prince@voicehack2025.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-2xl text-indigo-400 mr-4"></i>
+                            <div>
+                                <p class="font-semibold">Phone</p>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-calendar text-2xl text-indigo-400 mr-4"></i>
+                            <div>
+                                <p class="font-semibold">Hackathon</p>
+                                <p>2025</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-center mt-6 text-xl">Thank You! Excited to share!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="slide-nav">
+        <div class="nav-dot active" onclick="goToSlide(0)"></div>
+        <div class="nav-dot" onclick="goToSlide(1)"></div>
+        <div class="nav-dot" onclick="goToSlide(2)"></div>
+        <div class="nav-dot" onclick="goToSlide(3)"></div>
+        <div class="nav-dot" onclick="goToSlide(4)"></div>
+        <div class="nav-dot" onclick="goToSlide(5)"></div>
+        <div class="nav-dot" onclick="goToSlide(6)"></div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const navDots = document.querySelectorAll('.nav-dot');
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            navDots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[index].classList.add('active');
+            navDots[index].classList.add('active');
+            currentSlide = index;
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+        }
+
+        // Auto-advance slides
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }, 5000);
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            } else if (e.key === 'ArrowLeft') {
+                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(currentSlide);
+            }
+        });
+
+        // Initialize market chart
+        const ctx = document.getElementById('marketChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['Voice Assistants', 'Smart Devices', 'Enterprise Solutions', 'Other'],
+                datasets: [{
+                    data: [40, 30, 20, 10],
+                    backgroundColor: [
+                        '#8b5cf6',
+                        '#a78bfa',
+                        '#c4b5fd',
+                        '#ddd6fe'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: 'white',
+                            padding: 20,
+                            font: {
+                                size: 12
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Add click interaction to CTA button
+        document.querySelector('.cta-button').addEventListener('click', () => {
+            alert('Thank you for selecting VoiceWave! Let\'s build the future together.');
+        });
+    </script>
+</body>
+</html>
